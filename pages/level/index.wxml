@@ -1,0 +1,41 @@
+<view class="container">
+  <view class="card top-card">
+    <view class="row-between">
+      <view>
+        <view class="section-title">第 {{level}} 关</view>
+        <view class="muted">目标分数 {{targetScore}} · {{modeLabel}}</view>
+      </view>
+      <view class="wrap gap-16">
+        <view class="tag tag-strong">得分 {{score}}</view>
+        <view class="tag">步数 {{movesLeft}}</view>
+      </view>
+    </view>
+    <view class="message">{{message}}</view>
+  </view>
+
+  <view class="board-wrap">
+    <block wx:for="{{board}}" wx:key="*this">
+      <view class="board-row">
+        <block wx:for="{{item}}" wx:key="id">
+          <view class="tile {{item.colorClass}} {{item.selected ? 'selected' : ''}}" data-row="{{item.row}}" data-col="{{item.col}}" bindtap="tapTile">
+            <view class="tile-icon">{{item.icon}}</view>
+          </view>
+        </block>
+      </view>
+    </block>
+  </view>
+
+  <view class="card">
+    <view class="section-title">奖励预览</view>
+    <view class="task-sub">胜利奖励：{{rewards.stars}} 星 / {{rewards.coins}} 金币 / {{rewards.tokens}} 装修点</view>
+    <view class="row gap-16 action-row">
+      <button class="btn-primary action-btn" bindtap="restartLevel">重新开局</button>
+      <button class="btn-secondary action-btn" bindtap="goGarden">返回花园</button>
+    </view>
+  </view>
+
+  <view class="card result-card" wx:if="{{status !== 'playing'}}">
+    <view class="section-title">{{resultTitle}}</view>
+    <view class="task-sub">{{resultHint}}</view>
+  </view>
+</view>
