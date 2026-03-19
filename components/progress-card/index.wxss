@@ -1,0 +1,36 @@
+.progress-card {
+  border-radius: 24rpx;
+  padding: 22rpx;
+  min-height: 164rpx;
+}
+
+.progress-card.warm {
+  background: linear-gradient(135deg, #fff2de, #ffe4d7);
+}
+
+.progress-card.green {
+  background: linear-gradient(135deg, #ecffe7, #dbf8de);
+}
+
+.progress-card.blue {
+  background: linear-gradient(135deg, #ebf5ff, #dfeeff);
+}
+
+.progress-title {
+  color: #8f6e54;
+  font-size: 24rpx;
+}
+
+.progress-value {
+  margin-top: 12rpx;
+  font-size: 38rpx;
+  font-weight: 800;
+  color: #4b3f35;
+}
+
+.progress-hint {
+  margin-top: 10rpx;
+  font-size: 22rpx;
+  color: #7f7266;
+  line-height: 1.5;
+}

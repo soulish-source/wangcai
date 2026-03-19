@@ -1,0 +1,41 @@
+{
+  "pages": [
+    "pages/home/index",
+    "pages/garden/index",
+    "pages/level/index",
+    "pages/decorate/index",
+    "pages/settings/index"
+  ],
+  "window": {
+    "navigationBarTitleText": "旺财花园",
+    "navigationBarBackgroundColor": "#fff8ef",
+    "navigationBarTextStyle": "black",
+    "backgroundColor": "#f8f6ef",
+    "backgroundTextStyle": "light"
+  },
+  "tabBar": {
+    "color": "#8c7f70",
+    "selectedColor": "#ff8d57",
+    "backgroundColor": "#fffdf8",
+    "borderStyle": "black",
+    "list": [
+      {
+        "pagePath": "pages/home/index",
+        "text": "首页"
+      },
+      {
+        "pagePath": "pages/garden/index",
+        "text": "花园"
+      },
+      {
+        "pagePath": "pages/settings/index",
+        "text": "设置"
+      }
+    ]
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json",
+  "usingComponents": {
+    "progress-card": "/components/progress-card/index"
+  }
+}

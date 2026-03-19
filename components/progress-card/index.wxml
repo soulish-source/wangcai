@@ -1,0 +1,5 @@
+<view class="progress-card {{tone}}">
+  <view class="progress-title">{{title}}</view>
+  <view class="progress-value">{{value}}</view>
+  <view class="progress-hint">{{hint}}</view>
+</view>
