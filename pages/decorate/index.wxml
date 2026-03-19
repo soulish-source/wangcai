@@ -1,0 +1,56 @@
+<view class="container">
+  <view class="card">
+    <view class="section-title">资源状态</view>
+    <view class="wrap gap-16">
+      <view class="tag tag-strong">金币 {{player.coins}}</view>
+      <view class="tag">星星 {{player.stars}}</view>
+      <view class="tag">装修点 {{player.tokens}}</view>
+      <view class="tag">{{modeLabel}}</view>
+    </view>
+  </view>
+
+  <view class="card">
+    <view class="section-title">主线点位换装</view>
+    <view class="wrap gap-16 slot-tabs">
+      <block wx:for="{{slotTabs}}" wx:key="key">
+        <view class="slot-tab {{item.active ? 'active' : ''}}" data-slot="{{item.key}}" bindtap="switchSlot">{{item.label}}</view>
+      </block>
+    </view>
+    <view class="muted current-slot">当前点位：{{activeSlotName}}</view>
+    <block wx:for="{{slotOptions}}" wx:key="id">
+      <view class="option-row {{item.selected ? 'selected' : ''}}">
+        <view>
+          <view class="option-title">{{item.preview}} {{item.name}}</view>
+          <view class="option-sub">消耗：{{item.cost}} 金币 / {{item.stars}} 星星 {{item.purchasedText}}</view>
+        </view>
+        <button class="btn-ghost option-btn" data-option="{{item.id}}" bindtap="selectSlotOption">{{item.selected ? '当前使用' : '应用'}}</button>
+      </view>
+    </block>
+  </view>
+
+  <view class="card">
+    <view class="section-title">自由摆放草坪</view>
+    <view class="muted">先选道具，再点 4x4 格子摆放；点已有道具可移除。</view>
+    <view class="wrap gap-16 free-list">
+      <block wx:for="{{freeItems}}" wx:key="id">
+        <view class="free-item {{item.selected ? 'selected' : ''}}" data-item="{{item.id}}" bindtap="selectFreeItem">
+          <view class="free-icon">{{item.icon}}</view>
+          <view class="free-name">{{item.name}}</view>
+          <view class="free-cost">{{item.cost}} 金币 / {{item.tokens}} 点</view>
+        </view>
+      </block>
+    </view>
+    <view class="editor-grid">
+      <block wx:for="{{freeGrid}}" wx:key="*this">
+        <view class="editor-row">
+          <block wx:for="{{item}}" wx:key="cellKey">
+            <view class="editor-cell {{item.filled ? 'filled' : ''}}" data-row="{{item.row}}" data-col="{{item.col}}" bindtap="tapCell">
+              <view class="cell-icon">{{item.icon}}</view>
+              <view class="cell-name">{{item.name}}</view>
+            </view>
+          </block>
+        </view>
+      </block>
+    </view>
+  </view>
+</view>

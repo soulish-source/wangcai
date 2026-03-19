@@ -1,0 +1,43 @@
+<view class="container">
+  <view class="card hero-card">
+    <view class="hero-title">旺财花园</view>
+    <view class="hero-subtitle">轻卡通三消 + 花园装修。先过关，再把小花园一点点变漂亮。</view>
+    <view class="wrap gap-16 status-tags">
+      <view class="tag tag-strong">关卡 {{progression.currentLevel}}</view>
+      <view class="tag">{{modeLabel}}</view>
+    </view>
+    <view class="row gap-16 hero-actions">
+      <button class="btn-primary hero-btn" bindtap="goLevel">开始闯关</button>
+      <button class="btn-secondary hero-btn" bindtap="goGarden">去花园</button>
+    </view>
+  </view>
+
+  <view class="grid-2">
+    <progress-card title="星星" value="{{player.stars}}" hint="主线装修消耗" tone="warm" />
+    <progress-card title="金币" value="{{player.coins}}" hint="购买装修与摆件" tone="green" />
+    <progress-card title="装修点" value="{{player.tokens}}" hint="自由摆放素材" tone="blue" />
+    <progress-card title="最佳分数" value="{{player.bestScore}}" hint="本地历史纪录" tone="warm" />
+  </view>
+
+  <view class="card">
+    <view class="section-title">当前主线任务</view>
+    <block wx:if="{{nextTask}}">
+      <view class="task-title">{{nextTask.title}}</view>
+      <view class="task-sub">需要星星：{{nextTask.needStars}} · 完成奖励金币：{{nextTask.rewardCoins}}</view>
+      <button class="btn-ghost full-btn" bindtap="goGarden">去完成装修</button>
+    </block>
+    <block wx:else>
+      <view class="task-title">当前主线任务已全部完成</view>
+      <view class="task-sub">可以继续刷分、布置自由草坪，等下一版内容扩展。</view>
+    </block>
+  </view>
+
+  <view class="card">
+    <view class="section-title">今晚能做什么</view>
+    <view class="bullet">1. 先打通一个关卡，拿到星星和金币</view>
+    <view class="bullet">2. 在花园页面推进主线装修点位</view>
+    <view class="bullet">3. 去装修页给 4x4 草坪摆几个道具</view>
+    <view class="bullet">4. 如果想快速验收，去设置页打开无限模式</view>
+    <button class="btn-ghost full-btn" bindtap="goSettings">打开设置</button>
+  </view>
+</view>

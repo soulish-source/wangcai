@@ -1,0 +1,38 @@
+.hero-card {
+  background: linear-gradient(160deg, #fff3dc, #ffe2d7);
+}
+
+.status-tags {
+  margin-top: 18rpx;
+}
+
+.hero-actions {
+  margin-top: 24rpx;
+}
+
+.hero-btn {
+  flex: 1;
+}
+
+.task-title {
+  font-size: 32rpx;
+  font-weight: 700;
+}
+
+.task-sub {
+  margin-top: 10rpx;
+  color: #7e6e5f;
+  font-size: 26rpx;
+}
+
+.full-btn {
+  width: 100%;
+  margin-top: 18rpx;
+}
+
+.bullet {
+  font-size: 28rpx;
+  color: #68594c;
+  line-height: 1.7;
+  margin-bottom: 8rpx;
+}

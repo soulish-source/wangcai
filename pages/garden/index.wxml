@@ -1,0 +1,73 @@
+<view class="container">
+  <view class="card garden-hero">
+    <view class="hero-title">花园施工中</view>
+    <view class="hero-subtitle">主线点位先升级，草坪再自由摆几个可爱小物件。</view>
+    <view class="grid-2 stats-grid">
+      <view class="mini-stat">
+        <view class="stat-value">{{player.stars}}</view>
+        <view class="stat-label">可用星星</view>
+      </view>
+      <view class="mini-stat">
+        <view class="stat-value">{{player.coins}}</view>
+        <view class="stat-label">金币库存</view>
+      </view>
+      <view class="mini-stat">
+        <view class="stat-value">{{player.tokens}}</view>
+        <view class="stat-label">装修点</view>
+      </view>
+      <view class="mini-stat">
+        <view class="stat-value">{{layoutScore}}</view>
+        <view class="stat-label">布置分</view>
+      </view>
+    </view>
+  </view>
+
+  <view class="card">
+    <view class="row-between">
+      <view class="section-title">主线任务</view>
+      <view class="tag">{{modeLabel}}</view>
+    </view>
+    <block wx:if="{{nextTask}}">
+      <view class="task-title">{{nextTask.title}}</view>
+      <view class="task-sub">需求星星：{{nextTask.needStars}} · 完成返还金币：{{nextTask.rewardCoins}}</view>
+      <view class="row gap-16 action-row">
+        <button class="btn-primary action-btn" bindtap="finishTask">完成当前任务</button>
+        <button class="btn-ghost action-btn" bindtap="goLevel">先去闯关</button>
+      </view>
+    </block>
+    <block wx:else>
+      <view class="task-title">主线装修已完成</view>
+      <view class="task-sub">现在可以专心刷分和自由摆放。</view>
+    </block>
+  </view>
+
+  <view class="card">
+    <view class="section-title">装修点位</view>
+    <block wx:for="{{slotViews}}" wx:key="key">
+      <view class="slot-row">
+        <view>
+          <view class="slot-title">{{item.name}} · {{item.current.preview}} {{item.current.name}}</view>
+          <view class="slot-sub">{{item.description}}</view>
+        </view>
+        <button class="btn-ghost slot-btn" data-slot="{{item.key}}" bindtap="openSlot">换装</button>
+      </view>
+    </block>
+  </view>
+
+  <view class="card">
+    <view class="row-between">
+      <view class="section-title">自由摆放草坪</view>
+      <button class="btn-ghost tiny-btn" bindtap="openDecorate">打开编辑</button>
+    </view>
+    <view class="lawn-grid">
+      <block wx:for="{{freeGrid}}" wx:key="*this">
+        <view class="lawn-row">
+          <block wx:for="{{item}}" wx:key="cellKey">
+            <view class="lawn-cell {{item.filled ? 'filled' : ''}}">{{item.label}}</view>
+          </block>
+        </view>
+      </block>
+    </view>
+    <view class="task-sub">已摆放 {{placedCount}} / 16 格。可选摆件：{{availableItemsText}}</view>
+  </view>
+</view>

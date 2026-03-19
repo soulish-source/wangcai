@@ -1,0 +1,83 @@
+.garden-hero {
+  background: linear-gradient(160deg, #ebffd9, #fff6e5);
+}
+
+.stats-grid {
+  margin-top: 18rpx;
+}
+
+.mini-stat {
+  background: rgba(255,255,255,0.7);
+  border-radius: 22rpx;
+  padding: 18rpx;
+}
+
+.task-title,
+.slot-title {
+  font-size: 30rpx;
+  font-weight: 700;
+}
+
+.task-sub,
+.slot-sub {
+  margin-top: 8rpx;
+  font-size: 25rpx;
+  color: #796a5f;
+}
+
+.action-row {
+  margin-top: 18rpx;
+}
+
+.action-btn {
+  flex: 1;
+}
+
+.slot-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16rpx;
+  padding: 20rpx 0;
+  border-bottom: 1rpx solid #f2ece3;
+}
+
+.slot-row:last-child {
+  border-bottom: 0;
+}
+
+.slot-btn {
+  min-width: 140rpx;
+}
+
+.tiny-btn {
+  height: 64rpx;
+  line-height: 64rpx;
+  font-size: 24rpx;
+  padding: 0 22rpx;
+}
+
+.lawn-grid {
+  margin-top: 12rpx;
+}
+
+.lawn-row {
+  display: flex;
+}
+
+.lawn-cell {
+  width: calc(25% - 8rpx);
+  height: 140rpx;
+  margin: 4rpx;
+  background: #eef8dc;
+  border-radius: 18rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #8fa15d;
+  font-size: 36rpx;
+}
+
+.lawn-cell.filled {
+  background: #dbf3be;
+}

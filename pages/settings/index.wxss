@@ -1,0 +1,28 @@
+.setting-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20rpx;
+}
+
+.setting-title {
+  font-size: 30rpx;
+  font-weight: 700;
+}
+
+.setting-sub,
+.summary-line {
+  margin-top: 10rpx;
+  font-size: 26rpx;
+  color: #77695d;
+  line-height: 1.6;
+}
+
+.warning-card {
+  background: linear-gradient(180deg, #fff3f3, #fffaf8);
+}
+
+.full-btn {
+  width: 100%;
+  margin-top: 18rpx;
+}

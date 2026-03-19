@@ -1,0 +1,27 @@
+<view class="container">
+  <view class="card">
+    <view class="section-title">玩法开关</view>
+    <view class="setting-row">
+      <view>
+        <view class="setting-title">无限模式</view>
+        <view class="setting-sub">开启后关卡近似无限步数，装修不再受资源限制。</view>
+      </view>
+      <switch checked="{{player.infiniteMode}}" color="#ff8b57" bindchange="toggleInfinite" />
+    </view>
+  </view>
+
+  <view class="card">
+    <view class="section-title">本地进度</view>
+    <view class="summary-line">当前关卡：{{progression.currentLevel}}</view>
+    <view class="summary-line">已通关：{{player.levelsWon}}</view>
+    <view class="summary-line">最佳分数：{{player.bestScore}}</view>
+    <view class="summary-line">星星 / 金币 / 装修点：{{player.stars}} / {{player.coins}} / {{player.tokens}}</view>
+    <view class="summary-line">主线任务完成数：{{completedTaskCount}} / {{garden.tasks.length}}</view>
+  </view>
+
+  <view class="card warning-card">
+    <view class="section-title">危险操作</view>
+    <view class="muted">如果只是想快速验证流程，建议优先开启无限模式，不必重置。</view>
+    <button class="btn-danger full-btn" bindtap="resetAll">重置本地存档</button>
+  </view>
+</view>
